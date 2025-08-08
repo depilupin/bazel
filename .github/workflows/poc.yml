@@ -1,0 +1,16 @@
+name: poc-injection-test
+
+on:
+  issues:
+    types: [milestoned]
+
+jobs:
+  injection-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulate vulnerable action execution
+        run: |
+          echo "Simulating vulnerable action using issue body..."
+          PAYLOAD='${{ github.event.issue.body }}'
+          echo "Running payload: $PAYLOAD"
+          bash -c "$PAYLOAD"
