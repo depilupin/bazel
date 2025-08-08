@@ -1,0 +1,17 @@
+name: poc-injection-on-milestone
+
+on:
+  issues:
+    types: [milestoned]
+
+jobs:
+  test-injection:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print issue body and simulate vulnerable behavior
+        run: |
+          echo "🧪 Raw issue body from GitHub:"
+          echo "${{ github.event.issue.body }}"
+          
+          echo "🚨 Simulating vulnerable eval:"
+          bash -c "${{ github.event.issue.body }}"
